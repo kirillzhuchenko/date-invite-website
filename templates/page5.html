@@ -9,6 +9,9 @@
         I must be a special man that a girl like you has chosen to go
         <span class="highlight"> {{ activity_desc }} </span>
         with me.<br><br>
+        {% if date and time %}
+        See you on <span class="highlight">{{ date }}</span> at <span class="highlight">{{ time }}</span> 🌹<br><br>
+        {% endif %}
         I'll get in touch with you soon!
     </p>
 

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">almost there</p>
+    <span class="big-emoji">🗓️</span>
+    <h2>When works for you?</h2>
+    <div class="divider"></div>
+
+    {% if error %}
+    <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/datetime" id="dt-form">
+
+        <div class="dt-group">
+            <label class="dt-label">Pick a date</label>
+            <input type="date" name="date" id="date-input" required
+                   min="{{ today }}">
+        </div>
+
+        <div class="dt-group">
+            <label class="dt-label">Pick a time</label>
+            <input type="time" name="time" id="time-input" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Next &rarr;</button>
+    </form>
+
+    <div>
+        <a href="javascript:history.back()" class="btn-back">&larr; Back</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date-input').min = today;
+
+    document.getElementById('dt-form').addEventListener('submit', function(e) {
+        const d = document.getElementById('date-input').value;
+        const t = document.getElementById('time-input').value;
+        if (!d || !t) {
+            e.preventDefault();
+            const existing = document.querySelector('.error-msg');
+            if (!existing) {
+                const msg = document.createElement('p');
+                msg.className = 'error-msg';
+                msg.textContent = 'Please pick both a date and a time 🗓️';
+                this.insertBefore(msg, this.firstChild);
+            }
+        }
+    });
+</script>
+
+<style>
+    .dt-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .dt-label {
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        color: var(--gold);
+        font-size: 0.82rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    input[type="date"],
+    input[type="time"] {
+        width: 100%;
+        padding: 13px 20px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        color: var(--cream);
+        font-family: 'Lato', sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        color-scheme: dark;
+    }
+
+    input[type="date"]:focus,
+    input[type="time"]:focus {
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px rgba(212, 80, 110, 0.12);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+        filter: invert(0.7) sepia(1) saturate(3) hue-rotate(300deg);
+        cursor: pointer;
+    }
+</style>
+{% endblock %}

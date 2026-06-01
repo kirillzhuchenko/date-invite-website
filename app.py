@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from notifier import send_telegram_notification
 
 app = Flask(__name__)
-app.secret_key = 'key'
+app.secret_key = 'change-this-to-something-secret-in-production'
 
 
 @app.route('/')
@@ -35,7 +35,7 @@ def activity():
         elif choice == 'museum':
             return redirect(url_for('museum'))
         else:
-            return redirect(url_for('final'))
+            return redirect(url_for('pick_datetime'))
 
     return render_template('page3.html')
 
@@ -51,7 +51,7 @@ def restaurant():
 
         session['food'] = food
         session['custom_food'] = custom_food
-        return redirect(url_for('final'))
+        return redirect(url_for('pick_datetime'))
 
     return render_template('page4_restaurant.html')
 
@@ -65,7 +65,7 @@ def cinema():
             return render_template('page4_cinema.html', error="Pick a genre, any genre! 🎬")
 
         session['genre'] = genre
-        return redirect(url_for('final'))
+        return redirect(url_for('pick_datetime'))
 
     return render_template('page4_cinema.html')
 
@@ -75,9 +75,25 @@ def museum():
     if request.method == 'POST':
         museum_name = request.form.get('museum_name', '').strip()
         session['museum_name'] = museum_name if museum_name else 'a museum'
-        return redirect(url_for('final'))
+        return redirect(url_for('pick_datetime'))
 
     return render_template('page4_museum.html')
+
+
+@app.route('/datetime', methods=['GET', 'POST'])
+def pick_datetime():
+    if request.method == 'POST':
+        date = request.form.get('date', '').strip()
+        time = request.form.get('time', '').strip()
+
+        if not date or not time:
+            return render_template('page_datetime.html', error="Please pick both a date and a time 🗓️")
+
+        session['date'] = date
+        session['time'] = time
+        return redirect(url_for('final'))
+
+    return render_template('page_datetime.html')
 
 
 @app.route('/final')
@@ -118,20 +134,29 @@ def final():
         activity_desc = "somewhere special"
         activity_icon = '💫'
 
+    date = session.get('date', '')
+    time = session.get('time', '')
+
     # Send Telegram notification (only once using session flag)
     if not session.get('notification_sent'):
         message = (
             f"💌 Date Invitation Response!\n\n"
             f"She said YES! 🎉\n"
             f"━━━━━━━━━━━━━━━━\n"
-            f"Chosen activity: {activity_desc}\n"
+            f"Activity: {activity_desc}\n"
+            f"📅 Date: {date}\n"
+            f"🕐 Time: {time}\n"
             f"━━━━━━━━━━━━━━━━\n"
             f"Time to plan the perfect date! 🌹"
         )
         send_telegram_notification(message)
         session['notification_sent'] = True
 
-    return render_template('page5.html', activity_desc=activity_desc, activity_icon=activity_icon)
+    return render_template('page5.html',
+                           activity_desc=activity_desc,
+                           activity_icon=activity_icon,
+                           date=date,
+                           time=time)
 
 
 if __name__ == '__main__':
