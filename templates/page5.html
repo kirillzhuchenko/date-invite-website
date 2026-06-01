@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">it's a date ✨</p>
+    <span class="big-emoji">{{ activity_icon }}</span>
+
+    <p class="final-text">
+        I must be a special man that a girl like you has chosen to go
+        <span class="highlight"> {{ activity_desc }} </span>
+        with me.<br><br>
+        I'll get in touch with you soon!
+    </p>
+
+    <div class="divider"></div>
+    <p class="sub" style="margin-top: 4px;">Something beautiful is coming your way 🌹</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    /* Extra burst of hearts on the final page */
+    const container = document.getElementById('hearts');
+    const symbols = ['❤️', '🌹', '💕', '💖', '✨', '🌷', '🫶', '💗'];
+
+    function burst() {
+        for (let i = 0; i < 6; i++) {
+            setTimeout(() => {
+                const el = document.createElement('span');
+                el.classList.add('petal');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = (10 + Math.random() * 80) + 'vw';
+                el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+                const dur = 6 + Math.random() * 5;
+                el.style.animationDuration = dur + 's';
+                el.style.animationDelay = '0s';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), (dur + 1) * 1000);
+            }, i * 180);
+        }
+    }
+
+    burst();
+    setTimeout(burst, 1200);
+    setTimeout(burst, 2600);
+</script>
+{% endblock %}

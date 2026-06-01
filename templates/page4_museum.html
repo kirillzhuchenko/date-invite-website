@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">art &amp; culture</p>
+    <span class="big-emoji">🏛️</span>
+    <h2>I'm not a museum fan, but where would you like to go?</h2>
+    <div class="divider"></div>
+
+    <form method="POST" action="/museum">
+        <div class="museum-input">
+            <input type="text" name="museum_name"
+                   placeholder="Name of the museum 🎨"
+                   autocomplete="off">
+        </div>
+        <button type="submit" class="btn-submit">Next &rarr;</button>
+    </form>
+
+    <div>
+        <a href="/activity" class="btn-back">&larr; Back</a>
+    </div>
+</div>
+{% endblock %}

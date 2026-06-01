@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">for a very special someone</p>
+    <span class="big-emoji">🌹</span>
+    <h1>Will you go on a date with me?</h1>
+    <div class="divider"></div>
+    <p class="sub">One little question. Choose wisely 😏</p>
+
+    <div class="btn-row">
+        <a href="/yes" class="btn-yes">Yes ✨</a>
+        <button class="btn-no" id="no-btn" type="button">No</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const noBtn = document.getElementById('no-btn');
+    let moved = false;
+    let cursorX = window.innerWidth / 2;
+    let cursorY = window.innerHeight / 2;
+
+    document.addEventListener('mousemove', e => {
+        cursorX = e.clientX;
+        cursorY = e.clientY;
+    });
+
+    function escape(cx, cy) {
+        const w = noBtn.offsetWidth  || 130;
+        const h = noBtn.offsetHeight || 48;
+
+        // Pull out of document flow on first call — do this FIRST
+        // so style.left/top are always valid before we read them
+        if (!moved) {
+            const rect = noBtn.getBoundingClientRect();
+            noBtn.style.position   = 'fixed';
+            noBtn.style.margin     = '0';
+            noBtn.style.left       = rect.left + 'px';
+            noBtn.style.top        = rect.top  + 'px';
+            noBtn.style.transition = 'left 0.12s ease-out, top 0.12s ease-out';
+            noBtn.offsetHeight; // force reflow
+            moved = true;
+        }
+
+        // Now safe to read — always a real number
+        const bx = parseFloat(noBtn.style.left) + w / 2;
+        const by = parseFloat(noBtn.style.top)  + h / 2;
+
+        // Fully random direction every time
+        const angle = Math.random() * 2 * Math.PI;
+        const push  = 100;
+        const nx = bx + Math.cos(angle) * push - w / 2;
+        const ny = by + Math.sin(angle) * push - h / 2;
+
+        noBtn.style.left = nx + 'px';
+        noBtn.style.top  = ny + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', () => escape(cursorX, cursorY));
+
+    noBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        const t = e.touches[0];
+        escape(t.clientX, t.clientY);
+    }, { passive: false });
+</script>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">so many delicious options</p>
+    <span class="big-emoji">🍽️</span>
+    <h2>What type of food?</h2>
+
+    {% if error %}
+    <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/restaurant" id="food-form">
+        <div class="options-grid">
+
+            <div class="opt">
+                <input type="radio" name="food" id="f-pizza" value="pizza">
+                <label for="f-pizza">
+                    <span class="ic">🍕</span>Pizza
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="food" id="f-burgers" value="burgers">
+                <label for="f-burgers">
+                    <span class="ic">🍔</span>Burgers
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="food" id="f-tacos" value="tacos">
+                <label for="f-tacos">
+                    <span class="ic">🌮</span>Tacos
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="food" id="f-pasta" value="pasta">
+                <label for="f-pasta">
+                    <span class="ic">🍝</span>Pasta
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="food" id="f-sushi" value="sushi">
+                <label for="f-sushi">
+                    <span class="ic">🍣</span>Sushi
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="food" id="f-other" value="something else">
+                <label for="f-other">
+                    <span class="ic">✨</span>Something else
+                </label>
+            </div>
+
+        </div>
+
+        <div class="custom-wrap" id="custom-food-wrap">
+            <input type="text" name="custom_food" id="custom-food-input"
+                   placeholder="What dish would you love? 🍴"
+                   autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-submit">Next &rarr;</button>
+    </form>
+
+    <div>
+        <a href="/activity" class="btn-back">&larr; Back</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const radios = document.querySelectorAll('input[name="food"]');
+    const wrap   = document.getElementById('custom-food-wrap');
+    const input  = document.getElementById('custom-food-input');
+
+    radios.forEach(r => r.addEventListener('change', function() {
+        if (this.value === 'something else') {
+            wrap.classList.add('open');
+            input.focus();
+        } else {
+            wrap.classList.remove('open');
+        }
+    }));
+
+    document.getElementById('food-form').addEventListener('submit', function(e) {
+        const chosen = document.querySelector('input[name="food"]:checked');
+        if (!chosen) {
+            e.preventDefault();
+            const existing = document.querySelector('.error-msg');
+            if (!existing) {
+                const msg = document.createElement('p');
+                msg.className = 'error-msg';
+                msg.textContent = "What are you in the mood for? 🍽️";
+                this.insertBefore(msg, this.firstChild);
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">lights, camera, action</p>
+    <span class="big-emoji">🎬</span>
+    <h2>What genre?</h2>
+
+    {% if error %}
+    <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/cinema" id="cinema-form">
+        <div class="options-grid">
+
+            <div class="opt">
+                <input type="radio" name="genre" id="g-comedy" value="comedy">
+                <label for="g-comedy">
+                    <span class="ic">😂</span>Comedy
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="genre" id="g-romance" value="romance">
+                <label for="g-romance">
+                    <span class="ic">💕</span>Romance
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="genre" id="g-action" value="action">
+                <label for="g-action">
+                    <span class="ic">💥</span>Action
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="genre" id="g-horror" value="horror">
+                <label for="g-horror">
+                    <span class="ic">👻</span>Horror
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="genre" id="g-thriller" value="thriller">
+                <label for="g-thriller">
+                    <span class="ic">🔪</span>Thriller
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="genre" id="g-drama" value="drama">
+                <label for="g-drama">
+                    <span class="ic">🎭</span>Drama
+                </label>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit">Next &rarr;</button>
+    </form>
+
+    <div>
+        <a href="/activity" class="btn-back">&larr; Back</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('cinema-form').addEventListener('submit', function(e) {
+        const chosen = document.querySelector('input[name="genre"]:checked');
+        if (!chosen) {
+            e.preventDefault();
+            const existing = document.querySelector('.error-msg');
+            if (!existing) {
+                const msg = document.createElement('p');
+                msg.className = 'error-msg';
+                msg.textContent = 'Pick a genre, any genre! 🎬';
+                this.insertBefore(msg, this.firstChild);
+            }
+        }
+    });
+</script>
+{% endblock %}

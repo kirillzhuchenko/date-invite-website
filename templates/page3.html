@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">let's plan something special</p>
+    <h2>Where would you like to go?</h2>
+
+    {% if error %}
+    <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/activity" id="activity-form">
+        <div class="options-grid">
+
+            <div class="opt">
+                <input type="radio" name="activity" id="a-restaurant" value="restaurant">
+                <label for="a-restaurant">
+                    <span class="ic">🍽️</span>Restaurant
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="activity" id="a-walk" value="walk">
+                <label for="a-walk">
+                    <span class="ic">🌿</span>Walk
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="activity" id="a-skating" value="ice-skating">
+                <label for="a-skating">
+                    <span class="ic">⛸️</span>Ice-skating
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="activity" id="a-cinema" value="cinema">
+                <label for="a-cinema">
+                    <span class="ic">🎬</span>Cinema
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="activity" id="a-museum" value="museum">
+                <label for="a-museum">
+                    <span class="ic">🏛️</span>Museum
+                </label>
+            </div>
+
+            <div class="opt">
+                <input type="radio" name="activity" id="a-other" value="something else">
+                <label for="a-other">
+                    <span class="ic">✨</span>Something else
+                </label>
+            </div>
+
+        </div>
+
+        <div class="custom-wrap" id="custom-activity-wrap">
+            <input type="text" name="custom_activity" id="custom-activity-input"
+                   placeholder="Tell me your idea 💭"
+                   autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-submit">Next &rarr;</button>
+    </form>
+
+    <div>
+        <a href="/yes" class="btn-back">&larr; Back</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const radios = document.querySelectorAll('input[name="activity"]');
+    const wrap   = document.getElementById('custom-activity-wrap');
+    const input  = document.getElementById('custom-activity-input');
+
+    radios.forEach(r => r.addEventListener('change', function() {
+        if (this.value === 'something else') {
+            wrap.classList.add('open');
+            input.focus();
+        } else {
+            wrap.classList.remove('open');
+        }
+    }));
+
+    // Basic client-side validation
+    document.getElementById('activity-form').addEventListener('submit', function(e) {
+        const chosen = document.querySelector('input[name="activity"]:checked');
+        if (!chosen) {
+            e.preventDefault();
+            const existing = document.querySelector('.error-msg');
+            if (!existing) {
+                const msg = document.createElement('p');
+                msg.className = 'error-msg';
+                msg.textContent = 'Please pick an option first 💕';
+                this.insertBefore(msg, this.firstChild);
+            }
+        }
+    });
+</script>
+{% endblock %}
